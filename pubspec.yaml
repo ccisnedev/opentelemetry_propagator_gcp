@@ -1,0 +1,27 @@
+name: opentelemetry_propagator_gcp
+description: OpenTelemetry propagator for Google Cloud's X-Cloud-Trace-Context header, mirroring the official Python, Go and JavaScript packages.
+version: 0.0.1
+
+repository: https://github.com/ccisnedev/opentelemetry_propagator_gcp
+homepage: https://github.com/ccisnedev/opentelemetry_propagator_gcp
+issue_tracker: https://github.com/ccisnedev/opentelemetry_propagator_gcp/issues
+documentation: https://pub.dev/documentation/opentelemetry_propagator_gcp/latest
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  # The OpenTelemetry API only. A propagator has no business depending on an SDK:
+  # it reads and writes headers and builds a SpanContext, all of which the API
+  # provides. Keeping the SDK out is what lets a library depend on this package.
+  dartastic_opentelemetry_api: ^0.9.1
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.28.0
+
+topics:
+  - opentelemetry
+  - tracing
+  - observability
+  - gcp
